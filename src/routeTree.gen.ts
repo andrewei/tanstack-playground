@@ -10,9 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GiftIndexRouteImport } from './routes/gift/index'
 import { Route as DemoStartServerFuncsRouteImport } from './routes/demo/start.server-funcs'
 import { Route as DemoStartApiRequestRouteImport } from './routes/demo/start.api-request'
 import { Route as DemoApiNamesRouteImport } from './routes/demo/api.names'
+import { Route as GiftClaimVannIndexRouteImport } from './routes/gift/claim/vann/index'
+import { Route as GiftClaimKaffeIndexRouteImport } from './routes/gift/claim/kaffe/index'
+import { Route as GiftClaimGavekortIndexRouteImport } from './routes/gift/claim/gavekort/index'
 import { Route as DemoStartSsrIndexRouteImport } from './routes/demo/start.ssr.index'
 import { Route as DemoStartSsrSpaModeRouteImport } from './routes/demo/start.ssr.spa-mode'
 import { Route as DemoStartSsrFullSsrRouteImport } from './routes/demo/start.ssr.full-ssr'
@@ -21,6 +25,11 @@ import { Route as DemoStartSsrDataOnlyRouteImport } from './routes/demo/start.ss
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GiftIndexRoute = GiftIndexRouteImport.update({
+  id: '/gift/',
+  path: '/gift/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoStartServerFuncsRoute = DemoStartServerFuncsRouteImport.update({
@@ -36,6 +45,21 @@ const DemoStartApiRequestRoute = DemoStartApiRequestRouteImport.update({
 const DemoApiNamesRoute = DemoApiNamesRouteImport.update({
   id: '/demo/api/names',
   path: '/demo/api/names',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GiftClaimVannIndexRoute = GiftClaimVannIndexRouteImport.update({
+  id: '/gift/claim/vann/',
+  path: '/gift/claim/vann/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GiftClaimKaffeIndexRoute = GiftClaimKaffeIndexRouteImport.update({
+  id: '/gift/claim/kaffe/',
+  path: '/gift/claim/kaffe/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GiftClaimGavekortIndexRoute = GiftClaimGavekortIndexRouteImport.update({
+  id: '/gift/claim/gavekort/',
+  path: '/gift/claim/gavekort/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoStartSsrIndexRoute = DemoStartSsrIndexRouteImport.update({
@@ -61,6 +85,7 @@ const DemoStartSsrDataOnlyRoute = DemoStartSsrDataOnlyRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/gift': typeof GiftIndexRoute
   '/demo/api/names': typeof DemoApiNamesRoute
   '/demo/start/api-request': typeof DemoStartApiRequestRoute
   '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
@@ -68,9 +93,13 @@ export interface FileRoutesByFullPath {
   '/demo/start/ssr/full-ssr': typeof DemoStartSsrFullSsrRoute
   '/demo/start/ssr/spa-mode': typeof DemoStartSsrSpaModeRoute
   '/demo/start/ssr': typeof DemoStartSsrIndexRoute
+  '/gift/claim/gavekort': typeof GiftClaimGavekortIndexRoute
+  '/gift/claim/kaffe': typeof GiftClaimKaffeIndexRoute
+  '/gift/claim/vann': typeof GiftClaimVannIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/gift': typeof GiftIndexRoute
   '/demo/api/names': typeof DemoApiNamesRoute
   '/demo/start/api-request': typeof DemoStartApiRequestRoute
   '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
@@ -78,10 +107,14 @@ export interface FileRoutesByTo {
   '/demo/start/ssr/full-ssr': typeof DemoStartSsrFullSsrRoute
   '/demo/start/ssr/spa-mode': typeof DemoStartSsrSpaModeRoute
   '/demo/start/ssr': typeof DemoStartSsrIndexRoute
+  '/gift/claim/gavekort': typeof GiftClaimGavekortIndexRoute
+  '/gift/claim/kaffe': typeof GiftClaimKaffeIndexRoute
+  '/gift/claim/vann': typeof GiftClaimVannIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/gift/': typeof GiftIndexRoute
   '/demo/api/names': typeof DemoApiNamesRoute
   '/demo/start/api-request': typeof DemoStartApiRequestRoute
   '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
@@ -89,11 +122,15 @@ export interface FileRoutesById {
   '/demo/start/ssr/full-ssr': typeof DemoStartSsrFullSsrRoute
   '/demo/start/ssr/spa-mode': typeof DemoStartSsrSpaModeRoute
   '/demo/start/ssr/': typeof DemoStartSsrIndexRoute
+  '/gift/claim/gavekort/': typeof GiftClaimGavekortIndexRoute
+  '/gift/claim/kaffe/': typeof GiftClaimKaffeIndexRoute
+  '/gift/claim/vann/': typeof GiftClaimVannIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/gift'
     | '/demo/api/names'
     | '/demo/start/api-request'
     | '/demo/start/server-funcs'
@@ -101,9 +138,13 @@ export interface FileRouteTypes {
     | '/demo/start/ssr/full-ssr'
     | '/demo/start/ssr/spa-mode'
     | '/demo/start/ssr'
+    | '/gift/claim/gavekort'
+    | '/gift/claim/kaffe'
+    | '/gift/claim/vann'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/gift'
     | '/demo/api/names'
     | '/demo/start/api-request'
     | '/demo/start/server-funcs'
@@ -111,9 +152,13 @@ export interface FileRouteTypes {
     | '/demo/start/ssr/full-ssr'
     | '/demo/start/ssr/spa-mode'
     | '/demo/start/ssr'
+    | '/gift/claim/gavekort'
+    | '/gift/claim/kaffe'
+    | '/gift/claim/vann'
   id:
     | '__root__'
     | '/'
+    | '/gift/'
     | '/demo/api/names'
     | '/demo/start/api-request'
     | '/demo/start/server-funcs'
@@ -121,10 +166,14 @@ export interface FileRouteTypes {
     | '/demo/start/ssr/full-ssr'
     | '/demo/start/ssr/spa-mode'
     | '/demo/start/ssr/'
+    | '/gift/claim/gavekort/'
+    | '/gift/claim/kaffe/'
+    | '/gift/claim/vann/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  GiftIndexRoute: typeof GiftIndexRoute
   DemoApiNamesRoute: typeof DemoApiNamesRoute
   DemoStartApiRequestRoute: typeof DemoStartApiRequestRoute
   DemoStartServerFuncsRoute: typeof DemoStartServerFuncsRoute
@@ -132,6 +181,9 @@ export interface RootRouteChildren {
   DemoStartSsrFullSsrRoute: typeof DemoStartSsrFullSsrRoute
   DemoStartSsrSpaModeRoute: typeof DemoStartSsrSpaModeRoute
   DemoStartSsrIndexRoute: typeof DemoStartSsrIndexRoute
+  GiftClaimGavekortIndexRoute: typeof GiftClaimGavekortIndexRoute
+  GiftClaimKaffeIndexRoute: typeof GiftClaimKaffeIndexRoute
+  GiftClaimVannIndexRoute: typeof GiftClaimVannIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -141,6 +193,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gift/': {
+      id: '/gift/'
+      path: '/gift'
+      fullPath: '/gift'
+      preLoaderRoute: typeof GiftIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo/start/server-funcs': {
@@ -162,6 +221,27 @@ declare module '@tanstack/react-router' {
       path: '/demo/api/names'
       fullPath: '/demo/api/names'
       preLoaderRoute: typeof DemoApiNamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gift/claim/vann/': {
+      id: '/gift/claim/vann/'
+      path: '/gift/claim/vann'
+      fullPath: '/gift/claim/vann'
+      preLoaderRoute: typeof GiftClaimVannIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gift/claim/kaffe/': {
+      id: '/gift/claim/kaffe/'
+      path: '/gift/claim/kaffe'
+      fullPath: '/gift/claim/kaffe'
+      preLoaderRoute: typeof GiftClaimKaffeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gift/claim/gavekort/': {
+      id: '/gift/claim/gavekort/'
+      path: '/gift/claim/gavekort'
+      fullPath: '/gift/claim/gavekort'
+      preLoaderRoute: typeof GiftClaimGavekortIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo/start/ssr/': {
@@ -197,6 +277,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  GiftIndexRoute: GiftIndexRoute,
   DemoApiNamesRoute: DemoApiNamesRoute,
   DemoStartApiRequestRoute: DemoStartApiRequestRoute,
   DemoStartServerFuncsRoute: DemoStartServerFuncsRoute,
@@ -204,6 +285,9 @@ const rootRouteChildren: RootRouteChildren = {
   DemoStartSsrFullSsrRoute: DemoStartSsrFullSsrRoute,
   DemoStartSsrSpaModeRoute: DemoStartSsrSpaModeRoute,
   DemoStartSsrIndexRoute: DemoStartSsrIndexRoute,
+  GiftClaimGavekortIndexRoute: GiftClaimGavekortIndexRoute,
+  GiftClaimKaffeIndexRoute: GiftClaimKaffeIndexRoute,
+  GiftClaimVannIndexRoute: GiftClaimVannIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
